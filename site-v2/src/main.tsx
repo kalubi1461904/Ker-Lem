@@ -28,6 +28,7 @@ function App() {
   const [progress, setProgress] = useState(0);
   const [menuOpen, setMenuOpen] = useState(false);
   const [reduceMotion, setReduceMotion] = useState(false);
+  const [activeChapter, setActiveChapter] = useState('home');
 
   useEffect(() => {
     const query = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -83,6 +84,15 @@ function App() {
     return () => context.revert();
   }, [loading, reduceMotion]);
 
+  useEffect(() => {
+    const targets = ['home', 'story', 'moments', 'product', 'contact'];
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => { if (entry.isIntersecting) setActiveChapter(entry.target.id); });
+    }, { rootMargin: '-38% 0px -48% 0px', threshold: 0 });
+    targets.forEach((id) => { const node = document.getElementById(id); if (node) observer.observe(node); });
+    return () => observer.disconnect();
+  }, [loading]);
+
   const go = (selector: string) => {
     setMenuOpen(false);
     document.querySelector(selector)?.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
@@ -111,6 +121,7 @@ function App() {
       </nav>
     </header>
 
+    <aside className="chapter-rail" aria-label="Navigation des chapitres">{[['home','01'],['story','02'],['moments','03'],['product','04'],['contact','05']].map(([id,n]) => <button key={id} className={activeChapter===id?'is-active':''} onClick={() => go('#'+id)} aria-label={'Aller à la section '+n}><span>{n}</span></button>)}</aside>
     <main>
       <section id="home" className="hero">
         <div className="hero-image" style={{backgroundImage: `url(${media.hero})`}} />
@@ -130,7 +141,7 @@ function App() {
         <div className="story-aside" data-reveal><p>De la chaleur de Tambacounda au cœur de vos habitudes, Kër Lem célèbre un miel pur et les gestes simples qui rassemblent.</p><a className="under-link" href="#product">Rencontrer notre miel <ArrowUpRight size={16}/></a></div>
       </section>
 
-      <section className="image-story">
+      <section className="image-story editorial-photo">
         <div className="image-story-photo" data-parallax="20" style={{backgroundImage:`url(${media.woman})`}} />
         <div className="image-story-card" data-reveal><span className="eyebrow">LE RITUEL DU QUOTIDIEN</span><h2>Le plaisir<br/>des petits <i>gestes.</i></h2><p>Sur une tartine, dans une recette ou à la cuillère : chacun a sa façon de retrouver la douceur.</p><span className="index">01 — À TABLE</span></div>
       </section>
@@ -143,7 +154,7 @@ function App() {
         </div>
       </section>
 
-      <section className="honey-interlude">
+      <section className="honey-interlude editorial-photo" id="origin">
         <div className="honey-photo" data-parallax="24" style={{backgroundImage:`url(${media.pour})`}} />
         <div className="honey-copy" data-reveal><span className="eyebrow eyebrow-light">L'OR LIQUIDE</span><h2>La matière<br/>à l'état <i>pur.</i></h2><p>Une robe ambrée, une texture généreuse, le caractère d'un miel authentique.</p></div>
         <span className="vertical-caption">KËR LEM · MIEL PUR</span>
@@ -154,7 +165,7 @@ function App() {
         <div className="product-visual" data-reveal><div className="product-halo" /><img src={media.jar} alt="Pot de miel pur Kër Lem 500 g" loading="lazy"/><span>500 G · MIEL PUR</span></div>
       </section>
 
-      <section className="closing" style={{backgroundImage:`linear-gradient(90deg,rgba(34,22,13,.78),rgba(34,22,13,.18)),url(${media.board})`}}>
+      <section className="closing editorial-photo" id="welcome" style={{backgroundImage:`linear-gradient(90deg,rgba(34,22,13,.78),rgba(34,22,13,.18)),url(${media.board})`}}>
         <div data-reveal><span className="eyebrow eyebrow-light">KËR LEM — LA MAISON DU QUOTIDIEN</span><h2>Bienvenue<br/>chez <i>Kër Lem.</i></h2><button className="button button-light" onClick={contact}>Un instant à partager <ArrowUpRight size={16}/></button></div>
       </section>
 
