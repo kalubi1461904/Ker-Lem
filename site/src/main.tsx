@@ -1,4 +1,4 @@
-import React, { Suspense, useEffect, useMemo, useState } from 'react';
+import React, { Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { Canvas } from '@react-three/fiber';
 import { ContactShadows, useGLTF } from '@react-three/drei';
@@ -38,6 +38,7 @@ function JarModel({ open, onReady }: { open: boolean; onReady: () => void }) {
     return copy;
   }, [scene]);
   const lid = useMemo(() => model.getObjectByName('Walnut wooden lid') || model.getObjectByName('Walnut wooden lid_0'), [model]);
+  const lidHomeY = useMemo(() => lid?.position.y ?? 0, [lid]);
   useEffect(() => {
     onReady();
   }, [onReady]);
@@ -51,12 +52,12 @@ function JarModel({ open, onReady }: { open: boolean; onReady: () => void }) {
       overwrite: true
     });
     gsap.to(lid.position, {
-      y: open ? lid.position.y + 0.22 : lid.position.y - 0.22,
+      y: lidHomeY + (open ? 0.22 : 0),
       duration: 1.05,
       ease: 'power3.inOut',
       overwrite: true
     });
-  }, [open, lid]);
+  }, [open, lid, lidHomeY]);
   return <primitive object={model} />;
 }
 
