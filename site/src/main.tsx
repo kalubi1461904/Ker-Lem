@@ -1,7 +1,7 @@
-import React, { Suspense, useEffect, useMemo, useRef, useState } from 'react';
+import React, { Suspense, useEffect, useMemo, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { Canvas, useThree } from '@react-three/fiber';
-import { Environment, ContactShadows, useGLTF } from '@react-three/drei';
+import { Canvas } from '@react-three/fiber';
+import { ContactShadows, useGLTF } from '@react-three/drei';
 import { ArrowDown, ArrowUpRight, Menu, X, Leaf, Sparkles, Heart, RotateCcw } from 'lucide-react';
 import * as THREE from 'three';
 import gsap from 'gsap';
@@ -67,7 +67,6 @@ function ProductScene({ open, onReady }: { open: boolean; onReady: () => void })
     <spotLight position={[-4, 2, 3]} intensity={1.3} color="#f5b321" />
     <Suspense fallback={null}>
       <JarModel open={open} onReady={onReady} />
-      <Environment preset="studio" />
       <ContactShadows position={[0, -1.42, 0]} opacity={0.3} scale={4.5} blur={2.4} far={3} />
     </Suspense>
   </Canvas>;
