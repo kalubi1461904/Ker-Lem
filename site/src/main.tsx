@@ -1,7 +1,7 @@
 import React, { Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { Canvas } from '@react-three/fiber';
-import { ContactShadows, useGLTF } from '@react-three/drei';
+import { ContactShadows, OrbitControls, useGLTF } from '@react-three/drei';
 import { ArrowDown, ArrowUpRight, Menu, X, Leaf, Sparkles, Heart, RotateCcw } from 'lucide-react';
 import * as THREE from 'three';
 import gsap from 'gsap';
@@ -69,6 +69,7 @@ function ProductScene({ open, onReady }: { open: boolean; onReady: () => void })
     <Suspense fallback={null}>
       <JarModel open={open} onReady={onReady} />
       <ContactShadows position={[0, -1.42, 0]} opacity={0.3} scale={4.5} blur={2.4} far={3} />
+      <OrbitControls enablePan={false} enableZoom={false} minPolarAngle={1.0} maxPolarAngle={2.1} />
     </Suspense>
   </Canvas>;
 }
