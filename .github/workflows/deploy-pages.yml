@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - "site/**"
+      - "site-v2/**"
       - ".github/workflows/deploy-pages.yml"
   workflow_dispatch:
 
@@ -32,15 +33,23 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Install dependencies
+      - name: Install version 1 dependencies
         working-directory: site
         run: npm install
-      - name: Build website
+      - name: Build version 1
         working-directory: site
         run: npm run build
+      - name: Install version 2 dependencies
+        working-directory: site-v2
+        run: npm install
+      - name: Build version 2 without 3D
+        working-directory: site-v2
+        run: npm run build
+      - name: Add version 2 beside version 1
+        run: mkdir -p site/dist/version-2 && cp -R site-v2/dist/. site/dist/version-2/
       - name: Configure Pages
         uses: actions/configure-pages@v5
-      - name: Upload built website
+      - name: Upload both website versions
         uses: actions/upload-pages-artifact@v3
         with:
           path: site/dist
